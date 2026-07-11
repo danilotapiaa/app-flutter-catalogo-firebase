@@ -1,0 +1,56 @@
+// EJEMPLO / PLANTILLA — este archivo NO es funcional tal cual.
+//
+// El archivo real `lib/firebase_options.dart` es generado automáticamente por el
+// FlutterFire CLI (`flutterfire configure`) y está excluido de git (ver .gitignore)
+// porque contiene los identificadores de un proyecto Firebase específico.
+//
+// Para generar tu propio `lib/firebase_options.dart` funcional:
+//   1. Instala el FlutterFire CLI:  dart pub global activate flutterfire_cli
+//   2. Autentícate con tu cuenta de Firebase:  firebase login
+//   3. Desde la raíz de este proyecto, ejecuta:  flutterfire configure
+//   4. Selecciona (o crea) tu propio proyecto Firebase y las plataformas deseadas
+//      (Android / iOS). El CLI generará `lib/firebase_options.dart` con tus propias
+//      credenciales, en un formato equivalente al de este ejemplo.
+//
+// ignore_for_file: type=lint
+import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+
+class DefaultFirebaseOptions {
+  static FirebaseOptions get currentPlatform {
+    if (kIsWeb) {
+      throw UnsupportedError(
+        'DefaultFirebaseOptions have not been configured for web - '
+        'you can reconfigure this by running the FlutterFire CLI again.',
+      );
+    }
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return android;
+      case TargetPlatform.iOS:
+        return ios;
+      default:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions are not supported for this platform.',
+        );
+    }
+  }
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'TU_API_KEY_ANDROID',
+    appId: 'TU_APP_ID_ANDROID',
+    messagingSenderId: 'TU_MESSAGING_SENDER_ID',
+    projectId: 'tu-proyecto-firebase',
+    storageBucket: 'tu-proyecto-firebase.firebasestorage.app',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'TU_API_KEY_IOS',
+    appId: 'TU_APP_ID_IOS',
+    messagingSenderId: 'TU_MESSAGING_SENDER_ID',
+    projectId: 'tu-proyecto-firebase',
+    storageBucket: 'tu-proyecto-firebase.firebasestorage.app',
+    iosBundleId: 'com.example.firebase',
+  );
+}
